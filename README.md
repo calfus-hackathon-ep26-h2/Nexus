@@ -156,7 +156,7 @@ memhub/
 
 ## Team Nexus
 
-Follow us: [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7534147323182964736/) · [Instagram](https://www.instagram.com/memhub._?avpt=N3prdHllaXFsaHd0)
+Follow us: LinkedIn : https://lnkd.in/p/dCYdU8av · Instagram :https://www.instagram.com/memhub._?avpt=N3prdHllaXFsaHd0
 
 ---
 
