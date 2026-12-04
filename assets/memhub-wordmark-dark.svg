@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="150" viewBox="0 0 720 150">
+  <g transform="translate(-92.1,-111.4) scale(0.26)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="542,513 410,710 542,907" stroke="#ECECEF" stroke-width="46"/>
+    <polyline points="1057,513 1190,710 1057,907" stroke="#8E7CFF" stroke-width="46"/>
+    <path d="M795 535 C700 505 625 545 615 625 C570 660 575 770 650 798 C670 860 740 885 795 860" stroke="#ECECEF" stroke-width="38"/>
+    <path d="M805 535 C900 505 975 545 985 625 C1030 660 1025 770 950 798 C930 860 860 885 805 860" stroke="#8E7CFF" stroke-width="38"/>
+    <line x1="800" y1="862" x2="800" y2="924" stroke="#ECECEF" stroke-width="38"/>
+    <rect x="735" y="646" width="130" height="130" rx="30" fill="#8E7CFF" stroke="none"/>
+    <rect x="778" y="689" width="44" height="44" rx="10" fill="#ECECEF" stroke="none"/>
+  </g>
+  <text x="250" y="112" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="-3" fill="#ECECEF">MemHub</text>
+</svg>
