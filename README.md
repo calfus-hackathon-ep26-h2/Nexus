@@ -1,163 +1,81 @@
-# Memhub
+<div align="center">
 
-> Your agent remembers everything... except what still is really true.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/memhub-wordmark-dark.svg">
+  <img src="assets/memhub-wordmark-light.svg" alt="Memhub" width="460">
+</picture>
 
-**Team Nexus** · Built for Calfus's *Schrödinger's Sprint* hackathon
+**Your agent remembers everything... except whether it shipped.**
 
-[LinkedIn](https://www.linkedin.com/YOUR-LINKEDIN-LINK) · [Instagram](https://www.instagram.com/YOUR-INSTAGRAM-HANDLE)
+![Python](https://img.shields.io/badge/python-3776AB?logo=python&logoColor=white)
+![Memory](https://img.shields.io/badge/memory-Memsy-7B5CFF)
+![Team](https://img.shields.io/badge/team-Nexus-5B3FE0)
+![Status](https://img.shields.io/badge/status-early%20development-F0883E)
 
----
+[Why Memhub](#why-memhub) · [The Problem](#the-problem) · [Our Idea](#our-idea) · [Built With](#built-with) · [Team](#team-nexus)
 
-## What this project does
+<a href="https://www.linkedin.com/YOUR-LINKEDIN-LINK"><img src="https://img.shields.io/badge/LinkedIn-Follow%20us-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+<a href="https://www.instagram.com/YOUR-INSTAGRAM-HANDLE"><img src="https://img.shields.io/badge/Instagram-Follow%20us-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
 
-AI coding agents save "memories" as they work — notes like *"we decided to
-use the new auth middleware."* Other agents read these memories later, on
-other branches and in other sessions.
-
-The problem is that these memories don't know what happened to the code
-afterward. A decision written on a branch that was later thrown away looks
-exactly the same as a decision that was merged into `main`. So weeks later,
-an agent can confidently suggest an idea the team already tried and rejected.
-
-Memhub fixes this by making each memory remember **where it came from** and
-**whether that work actually shipped**.
-
-In short, the system does three things:
-1. When a memory is saved, it records the Git branch and commit it came from
-2. A status checker looks at Git and marks each memory as `merged`,
-   `abandoned` or `still-open`
-3. When an agent asks for memories, only `merged` ones are returned as
-   settled facts — the rest are clearly labelled as history or unfinished work
+</div>
 
 ---
 
-## Memory statuses (Version 1)
+> [!NOTE]
+> Memhub is in early development as part of a 36-hour hackathon,
+> Calfus's *Schrödinger's Sprint*. This repository describes the problem
+> and the direction we are exploring. The approach is not final yet.
 
-| Status | What it means | How we detect it |
-|---|---|---|
-| `merged` | The work this memory came from made it into the main branch | The memory's commit is part of `main` |
-| `abandoned` | The work was dropped | The branch no longer exists and the commit was never merged |
-| `still-open` | The work isn't finished yet | The branch still exists and hasn't been merged |
+## Why Memhub
 
-Abandoned memories are **not deleted**. They stay searchable as useful
-history ("we tried this, it didn't ship") but are never shown as current truth.
+AI coding agents save **memories** as they work, such as notes on decisions
+the team made. Other agents read these memories later, in other sessions
+and on other branches.
 
----
+**Memhub** is about making those memories more trustworthy, so an agent
+can tell the difference between an idea that was only **tried** 🧪 and one
+that actually **shipped** 🚀.
 
-## Technologies used, and why
+## The Problem
 
-### 1. Python — for the core logic
-**What it is:** the programming language the whole project is written in.
-**Why we chose it:** it's quick to build with, easy for the whole team to
-read, and has good libraries for working with Git.
+Today, agent memory has no idea what happened to the code after a memory
+was written.
 
-### 2. Git — the source of truth
-**What it is:** the version control system that tracks branches, commits
-and merges.
-**Why we chose it:** Git already knows what was merged and what was thrown
-away. Instead of guessing, we simply ask Git.
+A decision made on a branch that was later thrown away looks exactly the
+same as a decision that was merged into `main`. So weeks later, an agent
+can confidently suggest an idea the team already tried and rejected.
 
-### 3. Memsy — for storing and searching memories
-**What it is:** an organizational memory store that agents write to and
-read from.
-**Why we chose it:** it already handles saving and retrieving memories for
-agents. We add Git information and a status on top of it, rather than
-building our own storage.
+> 💭 **The memory survived. The decision didn't.**
 
-<!-- TODO: add any other libraries you used (e.g. GitPython, pytest) with one line on why -->
+## Our Idea
 
----
+Connect agent memory to what actually happened in the codebase, so that:
 
-## How the pieces connect (simple flow)
+- ✅ Decisions that **shipped** are treated as reliable knowledge
+- 📜 Ideas that were **tried and dropped** are kept as history, not
+  presented as current truth
 
-```
-Agent saves a memory
-        ↓
-Memhub attaches Git info (repo, branch, commit, time)
-        ↓
-Memory is saved in Memsy with status = still-open
-        ↓
-Status checker compares each memory's commit against Git
-        ↓
-Status updated to merged / abandoned / still-open
-        ↓
-Agent asks for memories
-        ↓
-Memhub returns:
-  - merged memories as settled facts
-  - abandoned and still-open memories, clearly labelled
-```
+<!-- TODO: add more detail here once the approach is finalised -->
 
----
+## Built With
 
-## Example
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"/>
+  <img src="https://img.shields.io/badge/Memsy-Org%20Memory-7B5CFF?style=for-the-badge" alt="Memsy"/>
+</p>
 
-**Monday** — Agent A, working on `feature/auth-v2`, saves:
-*"Use the new authentication middleware."*
-
-**Wednesday** — the team drops the idea and deletes `feature/auth-v2`
-without merging. The status checker marks the memory `abandoned`.
-
-**Friday** — Agent B, on a different branch, asks about authentication.
-
-- **Without Memhub:** Agent B is told to use the new middleware, as if it
-  were an approved decision.
-- **With Memhub:** Agent B sees the memory labelled **abandoned**, so it
-  knows the idea was tried and didn't ship.
-
----
-
-## How to run it
-
-<!-- TODO: update these commands to match your code -->
-
-```bash
-git clone https://github.com/YOUR-ORG/memhub.git
-cd memhub
-pip install -r requirements.txt
-cp .env.example .env        # then add your Memsy key
-python demo.py
-```
-
----
-
-## Folder structure
-
-<!-- TODO: update to match your actual files -->
-
-```
-memhub/
-│
-├── README.md
-├── requirements.txt         # list of Python packages needed
-├── .env.example             # settings needed to run (no real keys)
-│
-├── memhub/
-│   ├── git_info.py          # reads the current repo, branch and commit
-│   ├── memory_store.py      # saves and reads memories from Memsy
-│   ├── status_checker.py    # checks Git and updates each memory's status
-│   └── retrieval.py         # returns memories, labelled by status
-│
-├── demo.py                  # runs the Monday → Friday example end to end
-│
-└── tests/                   # basic checks that our code works correctly
-```
-
----
-
-## What's next
-
-- Detect when a newer decision **replaces** an older one (`superseded` status)
-- Update statuses automatically on GitHub merge events instead of running a check
-- Add a confidence and freshness score to each memory
-- Support multiple repositories and teams
-
----
+<!-- TODO: update once the tech stack is finalised -->
 
 ## Team Nexus
 
-Follow us: LinkedIn : https://lnkd.in/p/dCYdU8av · Instagram :https://www.instagram.com/memhub._?avpt=N3prdHllaXFsaHd0
+<div align="center">
 
----
+### Follow our journey
 
-*Memhub — because remembering isn't the same as knowing what shipped.*
+<a href="https://lnkd.in/p/dCYdU8av"><img src="https://img.shields.io/badge/LinkedIn-Team%20Nexus-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+<a href="https://www.instagram.com/memhub._?dmpr=N3prdHllaXFsaHd0"><img src="https://img.shields.io/badge/Instagram-Team%20Nexus-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
+
+<sub>**Memhub** — *because remembering isn't the same as knowing what shipped.*</sub>
+
+</div>
