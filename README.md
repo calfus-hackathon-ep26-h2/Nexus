@@ -165,15 +165,6 @@ Ideas we want to explore as the project grows:
 - 📊 A confidence or freshness score for each memory
 - 🌐 Memory that stays accurate across many repositories and teams
 
-## Team Nexus
-
-| Name | Role | Connect |
-|---|---|---|
-| MEMBER NAME | ROLE | <a href="https://www.linkedin.com/in/MEMBER-1"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a> |
-| MEMBER NAME | ROLE | <a href="https://www.linkedin.com/in/MEMBER-2"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a> |
-| MEMBER NAME | ROLE | <a href="https://www.linkedin.com/in/MEMBER-3"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a> |
-| MEMBER NAME | ROLE | <a href="https://www.linkedin.com/in/MEMBER-4"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a> |
-
 ---
 
 <div align="center">
